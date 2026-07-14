@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import "ApiService.dart";
+import "widgets/custom_text_field.dart";
 
 class AddTask extends StatefulWidget {
   AddTask({Key? key}) : super(key: key);
@@ -43,23 +44,17 @@ class _AddTaskState extends State<AddTask> {
           child: Column(
             children: [
               const SizedBox(height:10),
-              TextFormField(
+              CustomTextField(
                 controller: _titleController,
-                decoration: const InputDecoration(
-                  labelText: "Task Title",
-                  hintText: "Enter task title",
-                  border: OutlineInputBorder(),
-                ),
+                labelText: "Task Title",
+                hintText: "Enter task title",
                 validator: (value) => value!.isEmpty ? "Cannot be empty" : null,
               ),
               const SizedBox(height: 10),
-              TextFormField(
+              CustomTextField(
                 controller: _dateController,
-                decoration: const InputDecoration(
                   labelText: "Task Date",
                   hintText: "Enter task date (eg: 2024-05-15)",
-                  border: OutlineInputBorder(),
-                ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return "Cannot be empty";
