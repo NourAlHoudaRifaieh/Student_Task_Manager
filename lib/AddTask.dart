@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import "ApiService.dart";
 import "widgets/custom_text_field.dart";
+import 'package:intl/intl.dart';
 
 class AddTask extends StatefulWidget {
   AddTask({Key? key}) : super(key: key);
@@ -11,12 +12,30 @@ class AddTask extends StatefulWidget {
   }
 }
 
+
 class _AddTaskState extends State<AddTask> {
 
   final _formKey = GlobalKey <FormState>();
   final _titleController = TextEditingController();
   final _dateController = TextEditingController();
   final ApiService _apiService = ApiService();
+
+  Future <void>selectDate() async{
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2027),
+    );
+    if (pickedDate != null){
+      String formattedDate = DateFormat("yyy-MM-dd").format(pickedDate);
+      setState((){
+        _dateController.text = formattedDate.toString();
+      });
+    }else{
+      print("No selected");
+    }
+  }
 
   @override
   void initState() {
@@ -53,15 +72,12 @@ class _AddTaskState extends State<AddTask> {
               const SizedBox(height: 10),
               CustomTextField(
                 controller: _dateController,
-                  labelText: "Task Date",
-                  hintText: "Enter task date (eg: 2024-05-15)",
+                labelText: "Task Date",
+                hintText: "Enter task date (eg: 2024-05-15)",
+                onTap: selectDate,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return "Cannot be empty";
-                  }
-                  final dateRegex = RegExp(r'^\d{4}-\d{1,2}-\d{1,2}$');
-                  if (!dateRegex.hasMatch(value)) {
-                    return "Enter a valid date format (YYYY-MM-DD)";
                   }
                   return null;
                 },

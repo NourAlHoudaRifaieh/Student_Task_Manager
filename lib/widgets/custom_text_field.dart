@@ -6,6 +6,8 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final String labelText;
   final String? Function(String?)? validator;
+  final VoidCallback? onTap;
+
 
   const CustomTextField({
     super.key,
@@ -13,7 +15,9 @@ class CustomTextField extends StatelessWidget {
     required this.labelText,
     required this.hintText,
     required this.validator,
+    this.onTap,
   });
+
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,7 @@ class CustomTextField extends StatelessWidget {
         hintText: hintText,
         border: OutlineInputBorder(),
       ),
+      onTap: onTap,
       validator: validator,
     );
   }
