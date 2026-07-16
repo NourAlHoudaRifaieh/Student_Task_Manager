@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+// import 'package:student_task_manager/HomePage.dart';
 import "ApiService.dart";
+import 'HomePage.dart';
 import "widgets/custom_text_field.dart";
 import 'package:intl/intl.dart';
 
@@ -28,12 +30,10 @@ class _AddTaskState extends State<AddTask> {
       lastDate: DateTime(2027),
     );
     if (pickedDate != null){
-      String formattedDate = DateFormat("yyy-MM-dd").format(pickedDate);
+      String formattedDate = DateFormat("yyyy-MM-dd").format(pickedDate);
       setState((){
         _dateController.text = formattedDate.toString();
       });
-    }else{
-      print("No selected");
     }
   }
 
@@ -75,6 +75,7 @@ class _AddTaskState extends State<AddTask> {
                 labelText: "Task Date",
                 hintText: "Enter task date (eg: 2024-05-15)",
                 onTap: selectDate,
+                readOnly: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return "Cannot be empty";
@@ -109,7 +110,12 @@ class _AddTaskState extends State<AddTask> {
                         _titleController.text,
                         _dateController.text,
                       );
+                      // Map<String, dynamic> newTaskData ={
+                      //   'title': _titleController.text,
+                      //   'date': selectDate,
+                      // };
                       if(success){
+                        // Navigator.pop(context,newTaskData);
                         Navigator.pop(context);
                       }
                     }

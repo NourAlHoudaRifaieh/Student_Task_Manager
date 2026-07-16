@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:student_task_manager/widgets/task_list_screen.dart';
 import 'AddTask.dart';
-import "ApiService.dart";
+import 'ApiService.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -14,20 +15,28 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final ApiService _apiService = ApiService();
 
+  bool isLoading = false;
+  Future<void> _loadTasks() async {
+    setState(() {
+      isLoading = true;
+    });
+    try {
+      await _apiService.getTasks();
+      setState(() {
+        isLoading = false;
+      });
+    }catch(e){
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
   @override
   void initState() {
     super.initState();
     _loadTasks();
   }
 
-  Future<void> _loadTasks() async {
-    try {
-      await _apiService.getTasks();
-      setState(() {});
-    } catch (e) {
-      //handle the network error
-    }
-  }
 
   @override
   void dispose() {
@@ -36,7 +45,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final unCompletedTasks = ApiService.data.where((task) => !task.isDone).toList();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tasks', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -44,11 +52,11 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            onPressed: () {
+            onPressed: ()  {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => AddTask()),
-              ).then((_) => _loadTasks());
+              ).then((_){ _loadTasks();});
             },
           ),
         ],
@@ -68,50 +76,14 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              itemCount: unCompletedTasks.length,
-              itemBuilder: (context, index) {
-                final task = unCompletedTasks[index];
-                return Card(
-                  margin: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 20.0),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                  child: ListTile(
-                    leading: const Icon(Icons.assignment, color: Colors.grey),
-                    title: Text(
-                      task.title,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 4.0),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
-                          const SizedBox(width: 5.0),
-                          Text(
-                            task.date,
-                            style: const TextStyle(color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                    ),
-                    trailing: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueAccent,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                      ),
-                      child: const Text('Done', style: TextStyle(fontSize: 12)),
-                      onPressed: () async {
-                        await _apiService.completeTask(task.id);
-                        _loadTasks();
-                      },
-                    ),
-                  ),
-                );
-              },
-            ),
+            child: task_list_screen(),
+            // child: isLoading
+            //   ? const CircularProgressIndicator()
+            //   : Column(
+            //     children: [
+            //       task_list_screen(),
+            //     ],
+            //   )
           ),
         ],
       ),
