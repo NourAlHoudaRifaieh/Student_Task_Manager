@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import "../ApiService.dart";
+import 'custom_button.dart';
 
 class task_list_screen extends StatefulWidget {
   task_list_screen({Key? key}) : super(key: key);
@@ -14,6 +15,7 @@ class _task_list_screenState extends State<task_list_screen> {
   final ApiService _apiService = ApiService();
 
   bool isLoading = false;
+
   Future<void> _loadTasks() async {
     setState(() {
       isLoading = true;
@@ -72,20 +74,36 @@ class _task_list_screenState extends State<task_list_screen> {
                 ],
               ),
             ),
-            trailing: ElevatedButton(
-              style: ElevatedButton.styleFrom(
+            // trailing: ElevatedButton(
+            //   style: ElevatedButton.styleFrom(
+            //     backgroundColor: Colors.blueAccent,
+            //     foregroundColor: Colors.white,
+            //     shape: RoundedRectangleBorder(
+            //       borderRadius: BorderRadius.circular(8.0),
+            //     ),
+            //   ),
+            //   child: const Text('Done', style: TextStyle(fontSize: 12)),
+            //   onPressed: () async {
+            //     await _apiService.completeTask(task.id);
+            //     _loadTasks();
+            //   },
+            // ),
+            trailing: CustomButton(
+              // style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blueAccent,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-              ),
-              child: const Text('Done', style: TextStyle(fontSize: 12)),
+                // shape: RoundedRectangleBorder(
+                //   borderRadius: BorderRadius.circular(8.0),
+                // ),
+              // ),
+              title: 'Done',
+              // child: const Text('Done', style: TextStyle(fontSize: 12)),
               onPressed: () async {
                 await _apiService.completeTask(task.id);
                 _loadTasks();
               },
             ),
+
           ),
         );
       },
